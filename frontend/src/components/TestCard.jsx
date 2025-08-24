@@ -8,7 +8,12 @@ export default function TestCard({ testcases, setTestcases }) {
     updated[index].rawArgs = value;
     try {
       updated[index].args = JSON.parse(value);
-    } catch (error) {}
+      // Clear any previous error state
+      updated[index].argError = null;
+    } catch (error) {
+      // Set error state for invalid JSON
+      updated[index].argError = "Invalid JSON format";
+    }
     setTestcases(updated);
   };
 
@@ -38,7 +43,12 @@ export default function TestCard({ testcases, setTestcases }) {
     updated[index].rawCalls = value;
     try {
       updated[index].calls = JSON.parse(value);
-    } catch (error) {}
+      // Clear any previous error state
+      updated[index].callError = null;
+    } catch (error) {
+      // Set error state for invalid JSON
+      updated[index].callError = "Invalid JSON format";
+    }
     setTestcases(updated);
   };
 
@@ -47,9 +57,14 @@ export default function TestCard({ testcases, setTestcases }) {
       {/* Header */}
       <div className="p-4 border-b border-gray-700 flex-shrink-0 bg-gray-800 rounded-t-xl">
         <div className="flex items-center justify-between">
-                     <h2 className="text-base font-semibold tracking-wide text-blue-400">
-             Test Cases
-           </h2>
+          <div className="flex items-center space-x-3">
+            <h2 className="text-base font-semibold tracking-wide text-blue-400">
+              Test Cases
+            </h2>
+            <span className="text-xs text-gray-400">
+              {testcases.length} case{testcases.length !== 1 ? 's' : ''}
+            </span>
+          </div>
           <button
             onClick={addTestCase}
             className="px-3 py-1.5 bg-blue-600 hover:bg-blue-700 rounded-lg text-xs font-medium transition-all shadow-sm hover:shadow-md"
@@ -110,6 +125,11 @@ export default function TestCard({ testcases, setTestcases }) {
               <p className="text-xs text-gray-500 mt-1">
                 Format: <span className="italic">["functionName"]</span>
               </p>
+              {testcases[active].callError && (
+                <p className="text-xs text-red-400 mt-1">
+                  ⚠️ {testcases[active].callError}
+                </p>
+              )}
             </div>
 
             {/* Arguments */}
@@ -126,6 +146,27 @@ export default function TestCard({ testcases, setTestcases }) {
               <p className="text-xs text-gray-500 mt-1">
                 Format: <span className="italic">[[function_args]]</span>
               </p>
+              {testcases[active].argError && (
+                <p className="text-xs text-red-400 mt-1">
+                  ⚠️ {testcases[active].argError}
+                </p>
+              )}
+            </div>
+          </div>
+        )}
+        
+        {/* Validation Summary */}
+        {testcases.length > 0 && (
+          <div className="p-3 border-t border-gray-700 bg-gray-800/60">
+            <div className="flex items-center justify-between text-xs">
+              <span className="text-gray-400">
+                {testcases.filter(tc => !tc.callError && !tc.argError).length} of {testcases.length} cases valid
+              </span>
+              {testcases.some(tc => tc.callError || tc.argError) && (
+                <span className="text-yellow-400">
+                  ⚠️ Some test cases have errors
+                </span>
+              )}
             </div>
           </div>
         )}

@@ -20,8 +20,26 @@ cd app/runners/python
 docker build -t runner-python:latest .
 cd ../../..
 
+# Build Java debugger
+echo "Building Java debugger..."
+cd app/debuggers/java
+docker build -t debugger-java:latest .
+cd ../../..
+
+# Build C++ debugger
+echo "Building C++ debugger..."
+cd app/debuggers/cpp
+docker build -t debugger-cpp:latest .
+cd ../../..
+
+# Build Python debugger
+echo "Building Python debugger..."
+cd app/debuggers/python
+docker build -t debugger-python:latest .
+cd ../../..
+
 echo "All Docker images rebuilt successfully!"
 echo "You can now test execution for all languages:"
-echo "- Java: runner-java:latest"
-echo "- C++: runner-cpp:latest" 
-echo "- Python: runner-python:latest"
+echo "- Java: runner-java:latest, debugger-java:latest"
+echo "- C++: runner-cpp:latest, debugger-cpp:latest" 
+echo "- Python: runner-python:latest, debugger-python:latest"
